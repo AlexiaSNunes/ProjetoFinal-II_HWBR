@@ -2,45 +2,37 @@
 /*FONTES*/
 @font-face {
     font-family: 'DM Sans';
-    src: url('assets/fonts/dm-sans-v16-latin-300.woff2') format('woff2');
+    src: url('assets/fontes/dm-sans-v16-latin-300.woff2') format('woff2');
     font-weight: 300;
 }
 @font-face {
     font-family: 'DM Sans';
-    src: url('assets/fonts/dm-sans-v16-latin-500.woff2') format('woff2');
+    src: url('assets/fontes/dm-sans-v16-latin-500.woff2') format('woff2');
     font-weight: 500;
 }
 @font-face {
     font-family: 'DM Sans';
-    src: url('assets/fonts/dm-sans-v16-latin-700.woff2') format('woff2');
+    src: url('assets/fontes/dm-sans-v16-latin-700.woff2') format('woff2');
     font-weight: 700;
 }
 @font-face {
     font-family: 'Bricolage Grotesque';
-    src: url('assets/fonts/bricolage-grotesque-v8-latin-700.woff2') format('woff2');
+    src: url('assets/fontes/bricolage-grotesque-v8-latin-700.woff2') format('woff2');
     font-weight: 700;
 }
-
 :root {
-    --fundo: rgb(84, 8, 4, 1);
+    --fundo: rgb(124, 13, 7);
     --cartao: rgb(173, 46, 36, 1);
     --texto: rgb(236, 239, 247);
     --texto-suave: rgb(216, 179, 179);
     --borda: rgb(203, 69, 59);
     --avatar: rgb(107, 5, 4);
-    --destaque: rgb(252, 255, 108);
-
-    
-    --etiqueta-fundo: rgba(129, 140, 248, 0.16);
-    --etiqueta-texto: rgb(199, 210, 254);
-
+    --destaque: rgb(251, 96, 19);
+    --etiqueta-fundo: rgba(116, 139, 117, 1);
+    --etiqueta-texto: rgb(246, 6, 6);
     --cor-html: rgb(227, 79, 38);
     --cor-css: rgb(38, 77, 228);
     --cor-js: rgb(214, 171, 0);
-
-    --shadow-grey: rgba(39, 39, 39, 1);
-    --dusty-olive: rgba(116, 139, 117, 1);
-    --azure-mist: rgba(235, 252, 251, 1); 
 }
 *{/*geral*/
     margin: 0;
@@ -172,4 +164,156 @@ section{
 .js{
     background-color: var(--cor-js);
     color: rgb(28, 27, 46);
+}
+/*PROJETOS*/
+.projetos_trio {
+    display: grid;
+    gap: 25px;
+}
+.projetos{
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+.projetos:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px var(--avatar);
+}
+.projetos_capa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 150px;
+    padding: 18px;
+    color: white;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    text-align: center;
+    background-size: cover;
+    background-position: center center;
+}
+.projetos_capa p {
+    background-color: rgba(86, 15, 10, 0.705);;
+    padding: 6px 16px;
+    border-radius: 12px;
+}
+.capa-previsao {
+    background-image: url(assets/imagens/clima.jpg);
+}
+.capa-tarefas{
+    background-image: url(assets/imagens/lista.jpg);
+}
+.capa-calculadora{
+    background-image: url(assets/imagens/calculadora.jpg);
+    background-position: center top;
+}
+.projetos_corpo{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+    padding: 20px 24px 24px;
+}
+.projetos_corpo h3{
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+.projetos_corpo p{
+    color: var(--texto-suave);
+    margin-bottom: 16px;
+}
+.tags{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.tags li{
+    background-color: var(--etiqueta-fundo);
+    color: var(--etiqueta-texto);
+    font-weight: 500;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 10px;
+}
+.projetos_link{
+    font-weight: 500;
+    text-decoration: none;
+}
+.projetos_link::after{
+    content: ' →';
+}
+.projetos_link:hover{
+    text-decoration:underline;
+}
+/*CONTATO*/
+.contato_trio{
+    display: grid;
+    gap: 18px;
+}
+.contato-item{
+    display: flex;
+    flex-direction: column;
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 500;
+    transition: border-color 0.5s;
+}
+.contato-item:hover{
+    border-color: var(--destaque);
+}
+.contato_rotulo{
+    color: var(--texto-suave);
+    font-weight: 300;
+    font-size: 17px;
+}
+/*RODAPE*/
+footer {
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 30px 0 40px;
+    border-top: 1px solid var(--borda);
+    color: var(--texto-suave);
+}
+@media(min-width: 1000px){/*VERSAO-COMPUTADOR*/
+    .projetos_trio{
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media(min-width: 700px){/*VERSAO-TABLET*/
+    main, footer{
+        width: min(calc(100% - 60px), 1100px);
+    }
+    #apresentacao{
+        flex-direction: row;
+        text-align: left;
+        gap: 50px;
+        padding: 80px 0;
+    }
+    .icone{
+        width: 200px;
+        height: 200px;
+        font-size: 68px;
+    }
+    #apresentacao h1{
+        font-size: 60px;
+    }
+    .projetos_trio{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .habilidades_trio, .contato_trio{
+        grid-template-columns: repeat(3, 1fr);
+    }
+    footer{
+        flex-direction: row;
+        justify-content: space-between;
+    }
 }
